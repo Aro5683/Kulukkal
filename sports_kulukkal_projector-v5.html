@@ -1,0 +1,899 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SPORTS KULUKKAL</title>
+<style>
+:root{
+  --bg:#f4f8ff;
+  --surface:#ffffff;
+  --surface-soft:#eef4ff;
+  --line:#d8e4f8;
+  --blue:#2563eb;
+  --blue-dark:#1e40af;
+  --blue-glow:#3b82f6;
+  --gold:#f59e0b;
+  --gold-bright:#fbbf24;
+  --red:#ef4444;
+  --green:#10b981;
+  --text:#0f172a;
+  --muted:#64748b;
+  --shadow:0 12px 32px rgba(30,64,175,0.08);
+  --shadow-lg:0 24px 60px rgba(30,64,175,0.16);
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  background:radial-gradient(circle at top right,#e0edff 0%,#f8fbff 42%,#ffffff 100%);
+  color:var(--text);
+  font-family:'Segoe UI',system-ui,-apple-system,Arial,sans-serif;
+  min-height:100vh;
+}
+button,input{font:inherit}
+button{transition:transform .14s ease,box-shadow .14s ease,background .14s ease,border-color .14s ease}
+button:active:not(:disabled){transform:scale(.96)}
+button:disabled{opacity:.45;cursor:not-allowed;transform:none}
+
+/* Top Bar */
+.top{
+  position:sticky;top:0;z-index:20;
+  padding:12px 20px;
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  background:rgba(255,255,255,0.92);
+  backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--line);
+}
+.brand{
+  display:flex;align-items:center;gap:10px;
+  font-weight:900;letter-spacing:1.2px;font-size:clamp(18px,2.5vw,23px);
+  color:var(--blue-dark);
+}
+.brand-badge{
+  background:linear-gradient(135deg,var(--gold-bright),var(--gold));
+  color:#451a03;padding:3px 9px;border-radius:999px;font-size:11px;font-weight:900;letter-spacing:1px;
+}
+.top-actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+
+/* Buttons */
+.btn{
+  border:0;border-radius:11px;padding:9px 15px;font-weight:700;cursor:pointer;
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;font-size:13.5px;
+}
+.btn-blue{background:linear-gradient(135deg,var(--blue-glow),var(--blue-dark));color:#fff;box-shadow:0 6px 18px rgba(37,99,235,.25)}
+.btn-blue:hover:not(:disabled){box-shadow:0 8px 22px rgba(37,99,235,.35)}
+.btn-gold{background:linear-gradient(135deg,#fde047,var(--gold));color:#451a03;box-shadow:0 8px 24px rgba(245,158,11,.35)}
+.btn-gold:hover:not(:disabled){box-shadow:0 10px 28px rgba(245,158,11,.45)}
+.btn-soft{background:var(--surface-soft);color:var(--blue-dark);border:1px solid var(--line)}
+.btn-soft:hover:not(:disabled){background:#e2ecff}
+.btn-outline{background:#fff;color:var(--text);border:1.5px solid var(--line)}
+.btn-outline:hover:not(:disabled){border-color:var(--blue-glow);color:var(--blue-dark)}
+.btn-danger-soft{background:#fef2f2;color:#b91c1c;border:1px solid #fecaca}
+.btn-danger-soft:hover:not(:disabled){background:#fee2e2}
+.btn-sm{padding:6px 11px;border-radius:9px;font-size:12.5px}
+
+/* Layout */
+.layout{
+  width:min(1180px,calc(100% - 26px));
+  margin:18px auto 30px;
+  display:grid;grid-template-columns:1.38fr .72fr;gap:18px;align-items:start;
+}
+.panel{
+  background:var(--surface);border:1px solid var(--line);
+  border-radius:20px;padding:18px;box-shadow:var(--shadow);
+}
+.panel-head{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:12px;
+}
+h2{margin:0;font-size:15.5px;font-weight:800;color:var(--blue-dark);letter-spacing:.3px;display:flex;align-items:center;gap:8px}
+.pill{
+  background:var(--surface-soft);color:var(--blue-dark);border:1px solid var(--line);
+  padding:3px 9px;border-radius:999px;font-size:12px;font-weight:800;
+}
+
+/* Collapsible Add Row (Hidden until + Add clicked) */
+.add-box{
+  display:none;gap:8px;margin-bottom:12px;
+  animation:slideDown .18s ease;
+}
+.add-box.show{display:flex}
+@keyframes slideDown{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:translateY(0)}}
+input[type="text"], input:not([type="checkbox"]){
+  min-width:0;flex:1;padding:10px 13px;border-radius:11px;
+  border:1.5px solid var(--line);background:#f8fbff;color:var(--text);outline:none;font-size:14px;
+}
+input:focus{border-color:var(--blue);background:#fff;box-shadow:0 0 0 3px rgba(59,130,246,.15)}
+
+.tip-bar{
+  background:var(--surface-soft);color:var(--blue-dark);
+  border:1px dashed #93c5fd;border-radius:10px;
+  padding:7px 11px;font-size:12px;font-weight:600;margin-bottom:12px;
+}
+
+/* Compact Shrunk School Chips Grid */
+.school-grid{
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+  align-items:flex-start;
+}
+.school-chip{
+  position:relative;
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  padding:7px 12px;
+  max-width:210px;
+  background:#fff;
+  border:1.5px solid var(--line);
+  border-radius:999px;
+  cursor:pointer;
+  user-select:none;
+  -webkit-user-select:none;
+  -webkit-touch-callout:none;
+  font-size:13px;
+  font-weight:700;
+  color:var(--text);
+  transition:transform .12s ease, background .14s ease, border-color .14s ease, box-shadow .14s ease;
+}
+.chip-label{
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  max-width:170px;
+}
+.school-chip:hover{
+  border-color:#93c5fd;
+  background:#f8fbff;
+}
+.school-chip.selected{
+  background:linear-gradient(135deg,var(--blue-glow),var(--blue-dark));
+  border-color:var(--blue-dark);
+  color:#fff;
+  box-shadow:0 4px 12px rgba(37,99,235,.22);
+}
+.school-chip.drawn{
+  opacity:.4;
+  border-style:dashed;
+  text-decoration:line-through;
+}
+.school-chip.pressing{
+  transform:scale(.92);
+  box-shadow:0 0 0 4px rgba(245,158,11,.35);
+  border-color:var(--gold);
+}
+.chip-dot{
+  width:7px;height:7px;border-radius:50%;
+  background:#cbd5e1;flex:0 0 auto;
+}
+.school-chip.selected .chip-dot{
+  background:var(--gold-bright);
+  box-shadow:0 0 0 2px rgba(255,255,255,.35);
+}
+
+/* Summary / Launch Card */
+.launch-card{
+  position:sticky;top:76px;
+  background:linear-gradient(180deg,#ffffff 0%,#f0f6ff 100%);
+  border:2px solid #bfdbfe;
+  text-align:center;
+}
+.stats-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:16px 0}
+.stat-box{
+  background:#fff;border:1px solid var(--line);border-radius:13px;padding:12px 8px;
+}
+.stat-num{font-size:28px;font-weight:900;color:var(--blue-dark);line-height:1.1}
+.stat-label{font-size:11px;font-weight:700;color:var(--muted);margin-top:3px;text-transform:uppercase;letter-spacing:.4px}
+.start-big{
+  width:100%;padding:17px 18px;font-size:17.5px;font-weight:900;letter-spacing:.8px;
+  border-radius:15px;margin-top:4px;
+}
+.hint{color:var(--muted);font-size:12.5px;margin:12px 0 0;line-height:1.45}
+.empty{color:var(--muted);text-align:center;padding:24px 10px;font-size:14px;width:100%}
+
+/* Long-Press Edit Modal */
+.modal-backdrop{
+  position:fixed;inset:0;z-index:150;
+  background:rgba(15,23,42,.42);
+  backdrop-filter:blur(4px);
+  display:none;align-items:center;justify-content:center;padding:18px;
+}
+.modal-backdrop.show{display:flex}
+.modal-card{
+  width:min(420px,100%);
+  background:#fff;border-radius:20px;padding:20px;
+  box-shadow:0 24px 60px rgba(15,23,42,.24);
+  border:1px solid var(--line);
+  animation:popIn .18s ease;
+}
+@keyframes popIn{from{transform:scale(.92);opacity:0}to{transform:scale(1);opacity:1}}
+.modal-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.modal-title{font-size:16px;font-weight:800;color:var(--blue-dark);margin:0}
+.modal-input{width:100%;margin-bottom:14px;font-weight:700}
+.modal-actions{display:flex;gap:8px;justify-content:space-between;align-items:center}
+.modal-right{display:flex;gap:8px}
+
+/* FULL SCREEN KULUKKAL STAGE — Landscape-First Full-Fit Overlay */
+.kulukkal-overlay{
+  position:fixed;inset:0;z-index:100;
+  display:none;flex-direction:column;align-items:center;justify-content:space-between;
+  padding:clamp(10px,2.4vh,22px) clamp(14px,2.6vw,34px);
+  background:radial-gradient(circle at 50% 20%,#ffffff 0%,#e6f0ff 55%,#d4e6ff 100%);
+  overflow:hidden;
+  height:100vh;height:100dvh;
+}
+.kulukkal-overlay.active{display:flex}
+.confetti-canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
+
+.stage-topbar{
+  position:relative;z-index:3;
+  width:100%;max-width:1280px;
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  flex:0 0 auto;
+}
+.match-badge{
+  background:var(--blue-dark);color:#fff;padding:6px 16px;border-radius:999px;
+  font-size:clamp(12px,1.5vw,14px);font-weight:900;letter-spacing:1.4px;
+  box-shadow:0 6px 16px rgba(30,64,175,.25);
+}
+.kicker{
+  font-weight:900;letter-spacing:4px;color:var(--blue);
+  font-size:clamp(12px,1.7vw,18px);
+  text-transform:uppercase;text-align:center;flex:1;
+}
+
+.stage-inner{
+  position:relative;z-index:2;
+  width:100%;max-width:1280px;
+  flex:1 1 auto;min-height:0;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:clamp(10px,2.2vh,22px);
+}
+.arena{
+  width:100%;display:grid;grid-template-columns:1fr auto 1fr;
+  align-items:center;gap:clamp(10px,2.6vw,34px);
+}
+.team-card{
+  background:#fff;border:3px solid #bfdbfe;border-radius:24px;
+  padding:clamp(14px,3.2vh,44px) clamp(14px,2.6vw,32px);
+  min-height:clamp(96px,26vh,230px);
+  display:flex;align-items:center;justify-content:center;
+  box-shadow:var(--shadow-lg);
+  transition:border-color .2s ease,transform .2s ease;
+}
+.team-name{
+  font-size:clamp(20px,3.8vw,50px);font-weight:900;line-height:1.15;
+  color:var(--blue-dark);overflow-wrap:anywhere;word-break:break-word;
+  text-transform:uppercase;text-align:center;
+}
+.vs-circle{
+  width:clamp(54px,8vw,96px);height:clamp(54px,8vw,96px);
+  border-radius:50%;
+  background:linear-gradient(135deg,#fde047,var(--gold));
+  color:#451a03;font-size:clamp(20px,3.2vw,38px);font-weight:900;font-style:italic;
+  display:flex;align-items:center;justify-content:center;
+  box-shadow:0 10px 28px rgba(245,158,11,.42);border:4px solid #fff;
+  flex:0 0 auto;
+}
+.stage-footer{
+  position:relative;z-index:2;
+  display:flex;flex-direction:column;align-items:center;
+  gap:clamp(6px,1.5vh,12px);
+  flex:0 0 auto;width:100%;
+}
+.stage-status{
+  font-size:clamp(13px,1.8vw,19px);font-weight:800;color:var(--blue-dark);
+  min-height:22px;letter-spacing:.4px;text-align:center;
+}
+.progress-wrap{
+  width:min(360px,78%);height:7px;background:rgba(30,64,175,.12);
+  border-radius:999px;overflow:hidden;opacity:0;transition:opacity .2s ease;
+}
+.kulukkal-overlay.drawing .progress-wrap{opacity:1}
+.progress-bar{
+  height:100%;width:0%;
+  background:linear-gradient(90deg,var(--blue),var(--gold));
+  border-radius:999px;transition:width .1s linear;
+}
+.stage-controls{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
+.stage-btn{padding:clamp(10px,1.8vh,16px) clamp(24px,3.5vw,36px);font-size:clamp(14px,1.9vw,19px);font-weight:900;border-radius:14px}
+
+/* Animations */
+.kulukkal-overlay.drawing .team-card{
+  border-color:var(--gold);
+  animation:pulseCard .22s infinite alternate;
+}
+.kulukkal-overlay.drawing .team-name{
+  color:#1d4ed8;
+}
+.kulukkal-overlay.reveal .team-card{
+  border-color:var(--gold);
+  background:linear-gradient(180deg,#ffffff 0%,#fffbeb 100%);
+  box-shadow:0 20px 54px rgba(245,158,11,.34);
+  animation:popReveal .65s cubic-bezier(.18,.89,.32,1.28);
+}
+.kulukkal-overlay.reveal .vs-circle{
+  animation:spinBounce .7s ease;
+}
+@keyframes pulseCard{
+  from{transform:scale(.99)}
+  to{transform:scale(1.02)}
+}
+@keyframes popReveal{
+  0%{transform:scale(.72);opacity:0}
+  65%{transform:scale(1.05);opacity:1}
+  100%{transform:scale(1)}
+}
+@keyframes spinBounce{
+  0%{transform:scale(.4) rotate(-25deg)}
+  70%{transform:scale(1.15) rotate(8deg)}
+  100%{transform:scale(1) rotate(0deg)}
+}
+
+/* Toast Notification */
+.toast{
+  position:fixed;bottom:22px;left:50%;transform:translateX(-50%) translateY(100px);
+  background:var(--text);color:#fff;padding:11px 16px;border-radius:13px;
+  font-size:13.5px;font-weight:600;display:flex;align-items:center;gap:12px;
+  box-shadow:0 12px 30px rgba(15,23,42,.25);z-index:200;opacity:0;
+  transition:all .25s ease;
+}
+.toast.show{transform:translateX(-50%) translateY(0);opacity:1}
+.toast button{
+  background:var(--gold-bright);color:#451a03;border:0;border-radius:8px;
+  padding:4px 10px;font-weight:800;cursor:pointer;font-size:12px;
+}
+
+@media(max-width:860px){
+  .layout{grid-template-columns:1fr}
+  .launch-card{position:static}
+}
+@media(max-width:720px) and (orientation:portrait){
+  .arena{grid-template-columns:1fr;gap:10px}
+  .vs-circle{margin:0 auto;width:54px;height:54px;font-size:20px}
+  .team-card{min-height:105px;padding:18px 14px}
+  .kicker{display:none}
+  .school-chip{max-width:165px}
+  .chip-label{max-width:130px}
+}
+/* Tight fit specifically for mobile landscape screens */
+@media(max-height:480px) and (orientation:landscape){
+  .kulukkal-overlay{padding:8px 16px 10px}
+  .stage-topbar{gap:8px}
+  .match-badge{padding:5px 12px;font-size:11.5px}
+  .kicker{font-size:12px;letter-spacing:3px}
+  .team-card{min-height:92px;padding:12px 16px;border-radius:18px}
+  .team-name{font-size:clamp(18px,3.6vw,34px)}
+  .vs-circle{width:52px;height:52px;font-size:19px;border-width:3px}
+  .stage-status{font-size:13.5px;min-height:18px}
+  .progress-wrap{height:6px;margin-bottom:0}
+  .stage-btn{padding:9px 22px;font-size:14px;border-radius:11px}
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="brand">🏆 SPORTS KULUKKAL <span class="brand-badge">PRO</span></div>
+  <div class="top-actions">
+    <button class="btn btn-soft btn-sm" id="soundToggle" title="Toggle draw sound">🔊 Sound On</button>
+    <button class="btn btn-outline btn-sm" id="resetBtn">↺ Reset Draw</button>
+  </div>
+</header>
+
+<main class="layout">
+  <!-- Compact School Chips Panel -->
+  <section class="panel">
+    <div class="panel-head">
+      <h2>① All Schools <span class="pill" id="totalPill">0</span></h2>
+      <div style="display:flex;gap:6px;flex-wrap:wrap">
+        <button class="btn btn-blue btn-sm" id="toggleAddBtn">＋ Add School</button>
+        <button class="btn btn-soft btn-sm" id="selectAllBtn">Select All</button>
+        <button class="btn btn-outline btn-sm" id="clearBtn">Clear</button>
+      </div>
+    </div>
+
+    <!-- Hidden until + Add School is clicked -->
+    <div class="add-box" id="addBox">
+      <input id="newSchool" type="text" placeholder="Type school name & press Enter..." maxlength="70">
+      <button class="btn btn-blue btn-sm" id="addConfirmBtn">Save</button>
+      <button class="btn btn-outline btn-sm" id="addCancelBtn">✕</button>
+    </div>
+
+    <div class="tip-bar">
+      👆 <strong>Tap</strong> to Select / Deselect &nbsp;•&nbsp; ⏱️ <strong>Long press</strong> (or right-click) to Edit / Delete
+    </div>
+
+    <div class="school-grid" id="schoolGrid"></div>
+  </section>
+
+  <!-- Launch & Stats Panel -->
+  <aside class="panel launch-card">
+    <div class="panel-head" style="justify-content:center;margin-bottom:4px">
+      <h2>② Ready for Kulukkal</h2>
+    </div>
+
+    <div class="stats-grid">
+      <div class="stat-box">
+        <div class="stat-num" id="selectedCount">0</div>
+        <div class="stat-label">Selected</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-num" id="remainingCount">0</div>
+        <div class="stat-label">Remaining</div>
+      </div>
+    </div>
+
+    <button class="btn btn-gold start-big" id="startBtn" disabled>🎲 START KULUKKAL</button>
+    <p class="hint" id="selectionHint">Select at least 2 schools to begin.</p>
+  </aside>
+</main>
+
+<!-- LONG PRESS EDIT / DELETE MODAL -->
+<div class="modal-backdrop" id="editModal" aria-hidden="true">
+  <div class="modal-card">
+    <div class="modal-head">
+      <h3 class="modal-title">Edit School</h3>
+      <button class="btn btn-outline btn-sm" id="closeModalBtn" style="padding:4px 9px">✕</button>
+    </div>
+    <input type="text" id="modalInput" class="modal-input" maxlength="70" placeholder="Enter school name">
+    <div class="modal-actions">
+      <button class="btn btn-danger-soft btn-sm" id="modalDeleteBtn">🗑️ Delete</button>
+      <div class="modal-right">
+        <button class="btn btn-outline btn-sm" id="modalCancelBtn">Cancel</button>
+        <button class="btn btn-blue btn-sm" id="modalSaveBtn">Save</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FULL SCREEN KULUKKAL STAGE ONLY (No Android fullscreen API toast!) -->
+<section class="kulukkal-overlay" id="kulukkalOverlay" aria-hidden="true">
+  <canvas class="confetti-canvas" id="confettiCanvas"></canvas>
+
+  <div class="stage-topbar">
+    <div class="match-badge" id="stageMatchBadge">MATCH #1</div>
+    <div class="kicker">⚡ NEXT SPORTS MATCH ⚡</div>
+    <button class="btn btn-outline btn-sm" id="exitStageBtn">✕ Exit Kulukkal</button>
+  </div>
+
+  <div class="stage-inner">
+    <div class="arena">
+      <div class="team-card"><div class="team-name" id="team1">TEAM 1</div></div>
+      <div class="vs-circle">VS</div>
+      <div class="team-card"><div class="team-name" id="team2">TEAM 2</div></div>
+    </div>
+  </div>
+
+  <div class="stage-footer">
+    <div class="stage-status" id="stageStatus">Get ready for the draw!</div>
+    <div class="progress-wrap"><div class="progress-bar" id="progressBar"></div></div>
+    <div class="stage-controls">
+      <button class="btn btn-gold stage-btn" id="nextDrawBtn">🎲 DRAW NEXT MATCH</button>
+    </div>
+  </div>
+</section>
+
+<!-- Toast -->
+<div class="toast" id="toast">
+  <span id="toastText"></span>
+  <button id="toastUndoBtn" style="display:none">UNDO</button>
+</div>
+
+<script>
+const $ = id => document.getElementById(id);
+
+let schools = Array.from({length: 20}, (_, i) => ({
+  id: i + 1,
+  name: `School ${i + 1}`,
+  selected: false
+}));
+let nextId = 21;
+let drawn = [];
+let matchNumber = 0;
+let editingSchoolId = null;
+let busy = false;
+let soundOn = true;
+let toastTimer = null;
+
+// --- Toast Helper ---
+function showToast(msg, undoFn = null) {
+  $('toastText').textContent = msg;
+  const undoBtn = $('toastUndoBtn');
+  if (undoFn) {
+    undoBtn.style.display = 'inline-block';
+    undoBtn.onclick = () => {
+      undoFn();
+      $('toast').classList.remove('show');
+    };
+  } else {
+    undoBtn.style.display = 'none';
+  }
+  $('toast').classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => $('toast').classList.remove('show'), 3600);
+}
+
+// --- Web Audio Sound Effects ---
+let audioCtx = null;
+function playTick(pitchOffset = 0) {
+  if (!soundOn) return;
+  try {
+    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.type = 'triangle';
+    osc.frequency.value = 280 + pitchOffset + Math.random() * 140;
+    gain.gain.setValueAtTime(0.06, audioCtx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.055);
+    osc.connect(gain); gain.connect(audioCtx.destination);
+    osc.start(); osc.stop(audioCtx.currentTime + 0.06);
+  } catch (e) {}
+}
+function playFanfare() {
+  if (!soundOn) return;
+  try {
+    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    [523.25, 659.25, 783.99, 1046.5].forEach((freq, idx) => {
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = 'sine';
+      osc.frequency.value = freq;
+      const t = audioCtx.currentTime + idx * 0.095;
+      gain.gain.setValueAtTime(0.001, t);
+      gain.gain.linearRampToValueAtTime(0.12, t + 0.02);
+      gain.gain.exponentialRampToValueAtTime(0.001, t + 0.5);
+      osc.connect(gain); gain.connect(audioCtx.destination);
+      osc.start(t); osc.stop(t + 0.52);
+    });
+  } catch (e) {}
+}
+
+// --- Confetti ---
+let confettiAnim = null;
+function launchConfetti() {
+  const canvas = $('confettiCanvas');
+  const ctx = canvas.getContext('2d');
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+  const colors = ['#2563eb', '#fbbf24', '#f59e0b', '#38bdf8', '#10b981', '#ef4444'];
+  const pieces = Array.from({length: 120}, () => ({
+    x: canvas.width / 2 + (Math.random() - 0.5) * 220,
+    y: canvas.height / 2,
+    vx: (Math.random() - 0.5) * 19,
+    vy: -Math.random() * 15 - 5,
+    size: Math.random() * 9 + 5,
+    color: colors[Math.floor(Math.random() * colors.length)],
+    rot: Math.random() * 360,
+    vrot: (Math.random() - 0.5) * 12,
+    alpha: 1
+  }));
+  cancelAnimationFrame(confettiAnim);
+  function frame() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    let alive = false;
+    pieces.forEach(p => {
+      p.x += p.vx;
+      p.y += p.vy;
+      p.vy += 0.38;
+      p.rot += p.vrot;
+      p.alpha -= 0.0075;
+      if (p.alpha > 0) {
+        alive = true;
+        ctx.save();
+        ctx.globalAlpha = Math.max(0, p.alpha);
+        ctx.translate(p.x, p.y);
+        ctx.rotate((p.rot * Math.PI) / 180);
+        ctx.fillStyle = p.color;
+        ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.6);
+        ctx.restore();
+      }
+    });
+    if (alive) confettiAnim = requestAnimationFrame(frame);
+    else ctx.clearRect(0, 0, canvas.width, canvas.height);
+  }
+  frame();
+}
+
+// --- Helpers ---
+function selectedSchools() { return schools.filter(s => s.selected); }
+function availablePool() { return selectedSchools().filter(s => !drawn.includes(s.id)); }
+
+function updateStats() {
+  const sel = selectedSchools().length;
+  const rem = availablePool().length;
+  $('totalPill').textContent = schools.length;
+  $('selectedCount').textContent = sel;
+  $('remainingCount').textContent = rem;
+
+  const canDraw = rem >= 2 && !busy;
+  $('startBtn').disabled = !canDraw;
+  $('nextDrawBtn').disabled = !canDraw;
+  $('nextDrawBtn').textContent = rem >= 2 ? '🎲 DRAW NEXT MATCH' : '✓ ALL MATCHES DRAWN';
+
+  if (sel < 2) {
+    $('selectionHint').textContent = 'Select at least 2 schools to start Kulukkal.';
+  } else if (rem < 2) {
+    $('selectionHint').textContent = 'Less than 2 schools remaining. Reset draw or select more.';
+  } else {
+    $('selectionHint').textContent = `${rem} ready (${Math.floor(rem / 2)} match${Math.floor(rem / 2) === 1 ? '' : 'es'} possible).`;
+  }
+}
+
+// --- Edit Modal ---
+function openEditModal(school) {
+  editingSchoolId = school.id;
+  $('modalInput').value = school.name;
+  $('editModal').classList.add('show');
+  $('editModal').setAttribute('aria-hidden', 'false');
+  setTimeout(() => { $('modalInput').focus(); $('modalInput').select(); }, 30);
+}
+function closeEditModal() {
+  editingSchoolId = null;
+  $('editModal').classList.remove('show');
+  $('editModal').setAttribute('aria-hidden', 'true');
+}
+function saveModalEdit() {
+  const s = schools.find(x => x.id === editingSchoolId);
+  if (!s) return closeEditModal();
+  const clean = $('modalInput').value.trim();
+  if (!clean) { showToast('School name cannot be empty.'); $('modalInput').focus(); return; }
+  if (schools.some(x => x.id !== s.id && x.name.toLowerCase() === clean.toLowerCase())) {
+    showToast('That school name already exists.'); $('modalInput').focus(); return;
+  }
+  s.name = clean;
+  closeEditModal();
+  renderGrid();
+  showToast(`Updated to "${clean}"`);
+}
+function deleteFromModal() {
+  const s = schools.find(x => x.id === editingSchoolId);
+  if (!s) return closeEditModal();
+  const backup = {...s};
+  const idx = schools.findIndex(x => x.id === s.id);
+  schools = schools.filter(x => x.id !== s.id);
+  drawn = drawn.filter(id => id !== s.id);
+  closeEditModal();
+  renderGrid();
+  showToast(`Deleted "${backup.name}"`, () => {
+    schools.splice(idx, 0, backup);
+    renderGrid();
+  });
+}
+
+// --- Render Shrunk Chips Grid ---
+function renderGrid() {
+  const grid = $('schoolGrid');
+  grid.innerHTML = '';
+
+  if (!schools.length) {
+    grid.innerHTML = '<div class="empty">No schools yet. Click "+ Add School" above!</div>';
+    updateStats();
+    return;
+  }
+
+  schools.forEach(s => {
+    const isDrawn = drawn.includes(s.id);
+    const chip = document.createElement('div');
+    chip.className = 'school-chip' + (s.selected ? ' selected' : '') + (isDrawn ? ' drawn' : '');
+    chip.title = s.name;
+    chip.innerHTML = `<span class="chip-dot"></span><span class="chip-label"></span>`;
+    chip.querySelector('.chip-label').textContent = s.name;
+
+    let pressTimer = null;
+    let longPressed = false;
+
+    const startPress = () => {
+      longPressed = false;
+      chip.classList.add('pressing');
+      pressTimer = setTimeout(() => {
+        longPressed = true;
+        chip.classList.remove('pressing');
+        if (navigator.vibrate) navigator.vibrate(40);
+        openEditModal(s);
+      }, 500);
+    };
+
+    const cancelPress = () => {
+      clearTimeout(pressTimer);
+      chip.classList.remove('pressing');
+    };
+
+    chip.addEventListener('pointerdown', e => {
+      if (e.button === 2) return;
+      startPress();
+    });
+    chip.addEventListener('pointerup', cancelPress);
+    chip.addEventListener('pointerleave', cancelPress);
+    chip.addEventListener('pointercancel', cancelPress);
+
+    chip.addEventListener('click', () => {
+      if (longPressed) { longPressed = false; return; }
+      s.selected = !s.selected;
+      if (!s.selected) drawn = drawn.filter(id => id !== s.id);
+      renderGrid();
+    });
+
+    chip.addEventListener('contextmenu', e => {
+      e.preventDefault();
+      cancelPress();
+      openEditModal(s);
+    });
+
+    grid.append(chip);
+  });
+
+  updateStats();
+}
+
+// --- Full-Viewport Kulukkal Stage (NO requestFullscreen() -> NO Android popup) ---
+function openStageAndDraw() {
+  const overlay = $('kulukkalOverlay');
+  overlay.classList.add('active');
+  overlay.setAttribute('aria-hidden', 'false');
+  document.body.style.overflow = 'hidden';
+  runDraw();
+}
+
+function closeStage() {
+  if (busy) return;
+  const overlay = $('kulukkalOverlay');
+  overlay.classList.remove('active', 'drawing', 'reveal');
+  overlay.setAttribute('aria-hidden', 'true');
+  document.body.style.overflow = '';
+}
+
+// Engaging suspense draw (~5 seconds with slow-down finale)
+function runDraw() {
+  if (busy) return;
+  const pool = availablePool();
+  if (pool.length < 2) {
+    $('stageStatus').textContent = 'Not enough unselected schools left for another match.';
+    updateStats();
+    return;
+  }
+
+  busy = true;
+  updateStats();
+  const overlay = $('kulukkalOverlay');
+  const progressBar = $('progressBar');
+  overlay.classList.remove('reveal');
+  overlay.classList.add('drawing');
+  progressBar.style.width = '0%';
+  $('stageMatchBadge').textContent = `MATCH #${matchNumber + 1}`;
+  $('stageStatus').textContent = '🎲 Shuffling schools...';
+
+  const shuffled = [...pool].sort(() => Math.random() - 0.5);
+  const first = shuffled[0];
+  const second = shuffled[1];
+
+  let step = 0;
+  const totalSteps = 34;
+
+  function tick() {
+    step++;
+    const pct = Math.min(100, Math.round((step / totalSteps) * 100));
+    progressBar.style.width = pct + '%';
+
+    const a = pool[Math.floor(Math.random() * pool.length)];
+    let b = pool[Math.floor(Math.random() * pool.length)];
+    while (b.id === a.id) b = pool[Math.floor(Math.random() * pool.length)];
+    $('team1').textContent = a.name;
+    $('team2').textContent = b.name;
+    playTick(step * 6);
+
+    if (step === Math.floor(totalSteps * 0.65)) {
+      $('stageStatus').textContent = '🔥 Almost there...';
+    } else if (step === totalSteps - 5) {
+      $('stageStatus').textContent = '⏳ Locking in the match!';
+    }
+
+    if (step >= totalSteps) {
+      $('team1').textContent = first.name;
+      $('team2').textContent = second.name;
+      drawn.push(first.id, second.id);
+      matchNumber++;
+      overlay.classList.remove('drawing');
+      void overlay.offsetWidth;
+      overlay.classList.add('reveal');
+      playFanfare();
+      launchConfetti();
+      busy = false;
+      const rem = availablePool().length;
+      $('stageStatus').textContent = rem >= 2
+        ? `🎉 MATCH SELECTED! (${rem} schools left in pool)`
+        : '🎉 FINAL MATCH SELECTED! All pairs complete.';
+      renderGrid();
+      return;
+    }
+
+    let delay = 75;
+    if (step > 18) delay = 115;
+    if (step > 24) delay = 175;
+    if (step > 29) delay = 260;
+    if (step > 32) delay = 360;
+    setTimeout(tick, delay);
+  }
+
+  tick();
+}
+
+// --- Collapsible Add School Events ---
+function showAddBox() {
+  $('addBox').classList.add('show');
+  $('newSchool').focus();
+}
+function hideAddBox() {
+  $('addBox').classList.remove('show');
+  $('newSchool').value = '';
+}
+function addSchool() {
+  const input = $('newSchool');
+  const name = input.value.trim();
+  if (!name) { input.focus(); return; }
+  if (schools.some(s => s.name.toLowerCase() === name.toLowerCase())) {
+    showToast('This school is already in the list.');
+    input.select();
+    return;
+  }
+  schools.push({id: nextId++, name, selected: true});
+  input.value = '';
+  renderGrid();
+  showToast(`Added & selected "${name}"`);
+  input.focus();
+}
+
+$('toggleAddBtn').addEventListener('click', () => {
+  if ($('addBox').classList.contains('show')) hideAddBox();
+  else showAddBox();
+});
+$('addConfirmBtn').addEventListener('click', addSchool);
+$('addCancelBtn').addEventListener('click', hideAddBox);
+$('newSchool').addEventListener('keydown', e => {
+  if (e.key === 'Enter') addSchool();
+  if (e.key === 'Escape') hideAddBox();
+});
+
+// Other controls
+$('selectAllBtn').addEventListener('click', () => {
+  schools.forEach(s => s.selected = true);
+  renderGrid();
+});
+$('clearBtn').addEventListener('click', () => {
+  schools.forEach(s => s.selected = false);
+  drawn = [];
+  renderGrid();
+});
+$('resetBtn').addEventListener('click', () => {
+  drawn = [];
+  matchNumber = 0;
+  renderGrid();
+  showToast('Draw reset! All selected schools are ready again.');
+});
+$('soundToggle').addEventListener('click', () => {
+  soundOn = !soundOn;
+  $('soundToggle').textContent = soundOn ? '🔊 Sound On' : '🔇 Sound Off';
+});
+
+// Modal events
+$('closeModalBtn').addEventListener('click', closeEditModal);
+$('modalCancelBtn').addEventListener('click', closeEditModal);
+$('modalSaveBtn').addEventListener('click', saveModalEdit);
+$('modalDeleteBtn').addEventListener('click', deleteFromModal);
+$('modalInput').addEventListener('keydown', e => {
+  if (e.key === 'Enter') saveModalEdit();
+  if (e.key === 'Escape') closeEditModal();
+});
+$('editModal').addEventListener('click', e => {
+  if (e.target === $('editModal')) closeEditModal();
+});
+
+// Stage events
+$('startBtn').addEventListener('click', openStageAndDraw);
+$('nextDrawBtn').addEventListener('click', runDraw);
+$('exitStageBtn').addEventListener('click', closeStage);
+
+renderGrid();
+</script>
+</body>
+</html>
